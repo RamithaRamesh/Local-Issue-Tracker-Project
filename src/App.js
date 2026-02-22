@@ -1,23 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import AdminDashboard from './pages/AdminDashboard';  // check exact name
+import LodgeComplaint from './pages/LogeComplaint';   // notice typo: LogeComplaint.js
+import './style.css';   // your file is style.css, not styles.css
+
 
 function App() {
+  const [page, setPage] = useState("user");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <nav className="navbar">
+        <button onClick={() => setPage("user")}>Lodge Complaint</button>
+        <button onClick={() => setPage("admin")}>Admin Dashboard</button>
+      </nav>
+
+      {page === "user" && <LodgeComplaint />}
+      {page === "admin" && <AdminDashboard />}
     </div>
   );
 }
